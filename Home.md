@@ -26,7 +26,7 @@ W tej sekcji znajdziesz przykładowe zastosowania procedur, triggerów i widokó
 
 ## FAQ
 
-Często zadawane pytania oraz odpowiedzi znajdziesz [tutaj](faq).
+Często zadawane pytania oraz odpowiedzi znajdziesz [tutaj](FAQ).
 
 ## Kontakt
 
