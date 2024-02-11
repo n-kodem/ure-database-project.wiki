@@ -34,7 +34,7 @@ W razie pytań lub problemów związanych z projektem, skontaktuj się z nami po
 
 ## Licencja
 
-Projekt jest udostępniany na licencji [MIT License](link_do_licencji).
+Projekt jest udostępniany na licencji [MIT License](https://github.com/n-kodem/ure-database-project/blob/main/LICENSE).
 
 ---
 
