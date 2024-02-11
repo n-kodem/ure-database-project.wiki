@@ -26,11 +26,11 @@ W tej sekcji znajdziesz przykładowe zastosowania procedur, triggerów i widokó
 
 ## FAQ
 
-Często zadawane pytania oraz odpowiedzi znajdziesz [tutaj](link_do_sekcji_FAQ).
+Często zadawane pytania oraz odpowiedzi znajdziesz [tutaj](faq).
 
 ## Kontakt
 
-W razie pytań lub problemów związanych z projektem, skontaktuj się z nami poprzez [GitHub Issues](link_do_strony_issues).
+W razie pytań lub problemów związanych z projektem, skontaktuj się z nami poprzez [GitHub Issues](https://github.com/n-kodem/ure-database-project/issues).
 
 ## Licencja
 
