@@ -1,109 +1,41 @@
-# ure-database-project
-database based on https://rejestry.ure.gov.pl/
+# Projekt Bazodanowy - Analiza Danych Energetycznych
 
-## Entity Relationship Diagram
+Witaj w wiki projektu bazodanowego mającego na celu analizę danych energetycznych zebranych z [Strony Urzędu Regulacji Energetyki](https://rejestry.ure.gov.pl/).
 
-```mermaid
+## Opis Projektu
+
+Projekt ten zakłada stworzenie bazy danych oraz zestawu procedur, triggerów i widoków na podstawie danych dostarczonych przez Urząd Regulacji Energetyki. Celem projektu jest ułatwienie użytkownikom analizy oraz wykorzystania tych danych w celach badawczych lub biznesowych.
+
+## Instrukcje Importu Bazy Danych
+
+Aby zaimportować bazę danych do swojego środowiska, wykonaj następujące kroki:
+
+1. Pobierz plik `baza.sql`.
+2. Zaimportuj ten plik do swojego systemu zarządzania bazą danych, np. używając narzędzia MySQL Workbench lub polecenia `mysql` w terminalu.
+
+## Opis Plików SQL
+
+- **procedury.sql**: Ten plik zawiera procedury zdefiniowane w bazie danych, które ułatwiają przetwarzanie i analizę danych energetycznych.
+- **triggery.sql**: Znajdziesz tutaj triggery, które reagują na określone zdarzenia w bazie danych i wykonują odpowiednie akcje.
+- **widoki.sql**: Plik zawiera definicje widoków, które prezentują dane energetyczne w wygodny i zrozumiały sposób.
+- **baza.sql**: To główny plik do zaimportowania całej bazy danych, zawierający definicje tabel oraz przykładowe dane.
+
+## Przykłady Zastosowań
+
+W tej sekcji znajdziesz przykładowe zastosowania procedur, triggerów i widoków w praktyce, takie jak generowanie raportów miesięcznych zużycia energii lub monitorowanie wydajności różnych elektrowni.
+
+## FAQ
+
+Często zadawane pytania oraz odpowiedzi znajdziesz [tutaj](link_do_sekcji_FAQ).
+
+## Kontakt
+
+W razie pytań lub problemów związanych z projektem, skontaktuj się z nami poprzez [GitHub Issues](link_do_strony_issues).
+
+## Licencja
+
+Projekt jest udostępniany na licencji [MIT License](link_do_licencji).
+
 ---
-title: Urząd Regulacji Energetyki
----
-erDiagram
 
-    Cofniete_Koncesje  {
-      id  bigint(255)   
-      dkn  varchar(255)   
-      nazwa_przedsiebiorstwa  varchar(255)   
-      poczta  varchar(255)   
-      adres  varchar(255)   
-      kod_pocztowy  varchar(10)   
-      miejscowosc  varchar(255)   
-      wojewodztwo  varchar(255)   
-      nip  varchar(20)   
-      regon  varchar(20)   
-      rodzajkoncesji  varchar(255)   
-      datacofniecia  date   
-      podstawaprawna  varchar(255)   
-      uwagi  longtext  
-    }
-    Koncesje_Dla_Paliw_Cieklych  {
-      id bigint(255)   
-      dkn varchar(255)   
-      nazwa_przedsiebiorstwa varchar(255)   
-      adres varchar(255)   
-      kod_pocztowy varchar(255)   
-      miejscowosc varchar(255)   
-      wojewodztwo varchar(255)   
-      nip varchar(255)   
-      poczta varchar(255)   
-      regon varchar(255)   
-      nrakcyzowy varchar(255)   
-      rodzajkoncesji varchar(255)   
-      datawydania varchar(255)   
-      dataod varchar(255)   
-      datado varchar(255)   
-      dataodzm varchar(255)   
-      datadozm varchar(255)   
-      vat_ue varchar(255)   
-      kodycn longtext   
-      plik varchar(255)   
-      uwagi varchar(255)  
-    }
-    Promesy_Koncesji  {
-      id bigint(255)   
-      dkn varchar(255)   
-      nazwa_przedsiebiorstwa varchar(255)   
-      adres varchar(255)   
-      kod_pocztowy varchar(255)   
-      miejscowosc varchar(255)   
-      wojewodztwo varchar(255)   
-      nip varchar(20)   
-      regon varchar(20)   
-      rodzajkoncesji varchar(255)   
-      datawydania date   
-      dataod date   
-      datado date   
-      poczta varchar(255)  
-    }
-    Koncesje_Inne_Niz_Palia_Ciekle  {
-      id bigint(255)   
-      dkn varchar(255)   
-      nazwa_przedsiebiorstwa varchar(255)   
-      poczta varchar(255)   
-      adres varchar(255)   
-      kod_pocztowy varchar(10)   
-      miejscowosc varchar(255)   
-      wojewodztwo varchar(255)   
-      nip varchar(20)   
-      regon varchar(20)   
-      nrakcyzowy varchar(255)   
-      rodzajkoncesji varchar(255)   
-      datawydania datetime   
-      dataod datetime   
-      datado datetime   
-      plik varchar(255)   
-      uwagi longtext  
-    }
-    Wygaszone_Koncesje  {
-      id bigint(255)   
-      dkn varchar(255)   
-      nazwa_przedsiebiorstwa varchar(255)   
-      poczta varchar(255)   
-      adres varchar(255)   
-      kod_pocztowy varchar(10)   
-      miejscowosc varchar(255)   
-      wojewodztwo varchar(255)   
-      nip varchar(20)   
-      regon varchar(20)   
-      rodzajkoncesji varchar(255)   
-      datawygasniecia datetime   
-      sposobrozstrzygniecia varchar(255)   
-      podstawaprawna varchar(255)   
-      uwagi longtext  
-    }
-    Koncesje_Dla_Paliw_Cieklych ||--o| Cofniete_Koncesje : ""
-    Koncesje_Inne_Niz_Palia_Ciekle ||--o| Cofniete_Koncesje : ""
-    Koncesje_Dla_Paliw_Cieklych ||..o|  Wygaszone_Koncesje : ""
-    Koncesje_Inne_Niz_Palia_Ciekle ||..o|  Wygaszone_Koncesje : ""
-    Koncesje_Dla_Paliw_Cieklych ||--o| Promesy_Koncesji : ""
-    Koncesje_Inne_Niz_Palia_Ciekle ||--o| Promesy_Koncesji : ""
-```
+Ta strona główna zapewnia użytkownikom podstawowe informacje na temat projektu bazodanowego, instrukcje importu bazy danych oraz odnośniki do bardziej szczegółowych informacji na temat plików SQL i sposobów wykorzystania danych energetycznych.
