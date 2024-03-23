@@ -24,10 +24,6 @@ Aby zaimportować bazę danych do swojego środowiska, wykonaj następujące kro
 
 W tej sekcji znajdziesz przykładowe zastosowania procedur, triggerów i widoków w praktyce, takie jak generowanie raportów miesięcznych zużycia energii lub monitorowanie wydajności różnych elektrowni.
 
-## FAQ
-
-Często zadawane pytania oraz odpowiedzi znajdziesz [tutaj](FAQ).
-
 ## Kontakt
 
 W razie pytań lub problemów związanych z projektem, skontaktuj się z nami poprzez [GitHub Issues](https://github.com/n-kodem/ure-database-project/issues).

@@ -2,7 +2,7 @@
 
 ## Poniżej znajdują się ponumerowane i omówione triggery sql, które zostały zaimplementowane w projekcie
 
-### 1. Aktualizuj Koncesję (UpdateConcession): Trigger aktualizujący dane koncesji w innych tabelach po zmianie w tabeli koncesji wycofanych.
+### 1. Aktualizuj Koncesję (UpdateConcession): Trigger aktualizujący dane koncesji w innych tabelach po zmianie w tabeli koncesji wycofanych
 
 ```sql
 CREATE TRIGGER UpdateConcession
