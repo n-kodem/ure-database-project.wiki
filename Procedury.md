@@ -1,5 +1,35 @@
 # Omówienie procedur
 
+## ExportTableToCSV
+
+### Exportuje wybraną tabele do pliku CSV w lokalizacji C:/Backup/ - folder musi istnieć, aby procedura działała
+
+```sql
+DELIMITER //
+CREATE PROCEDURE KoncesjeWygasnieteWxOstatnichLatach(IN x INT) BEGIN
+    SET @filename = CONCAT('C:/backup/', table_name, '_', DATE_FORMAT(NOW(), '%Y-%m-%d_%H-%i-%s'), '.csv');
+    SET @query = CONCAT('SELECT * INTO OUTFILE \'', @filename, '\' FIELDS TERMINATED BY \';\' OPTIONALLY ENCLOSED BY \'"\' LINES TERMINATED BY \'\\n\' FROM ', table_name);
+    PREPARE stmt FROM @query;
+    EXECUTE stmt;
+    DEALLOCATE PREPARE stmt;
+END //
+DELIMITER ;
+```
+
+## ConfieteKoncesjeDanegoRodzaju
+
+### Wyświetla cofnięte koncesje, których rodzaj jest równy temu wprowadzonemu w parametrze
+
+```sql
+DELIMITER //
+CREATE PROCEDURE KoncesjeWygasnieteWxOstatnichLatach(IN x INT) BEGIN
+    SELECT *
+    FROM concession_withdrawn
+    WHERE rodzajkoncesji = szukany_rodzaj;
+END //
+DELIMITER ;
+```
+
 ## KoncesjeWygasnieteWxOstatnichLatach
 
 ### Wyświetla koncesje, które wygasły w ilości ostatnich lat równej wprowadzonej wartości
@@ -10,6 +40,34 @@ CREATE PROCEDURE KoncesjeWygasnieteWxOstatnichLatach(IN x INT) BEGIN
     SELECT concession_expiry.*
     FROM concession_expiry
     WHERE YEAR(current_timestamp()) - x <= YEAR(datawygasniecia);
+END //
+DELIMITER ;
+```
+
+## KoncesjeOdrzuconeWxOstatnichLatach
+
+### Wyświetla koncesje, które zostały odrzucone w ilości ostatnich lat równej wprowadzonej wartości
+
+```sql
+DELIMITER //
+CREATE PROCEDURE KoncesjeWygasnieteWxOstatnichLatach(IN x INT) BEGIN
+    SELECT concession_refused.*
+    FROM concession_refused
+    WHERE YEAR(current_timestamp()) - x <= YEAR(dataWydania);
+END //
+DELIMITER ;
+```
+
+## KoncesjeUmorzoneWxOstatnichLatach
+
+### Wyświetla koncesje, które zostały umorzone w ilości ostatnich lat równej wprowadzonej wartości
+
+```sql
+DELIMITER //
+CREATE PROCEDURE KoncesjeUmorzoneWxOstatnichLatach(IN x INT) BEGIN
+    SELECT concession_remitted.*
+    FROM concession_remitted
+    WHERE YEAR(current_timestamp()) - x <= YEAR(dataWydania);
 END //
 DELIMITER ;
 ```
