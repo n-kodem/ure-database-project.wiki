@@ -2,28 +2,7 @@
 
 ## Poniżej znajdują się ponumerowane i omówione widoki sql, które zostały zaimplementowane w projekcie
 
-### 1. Widok Koncesji ważnych (ValidConcessions): Widok zawierający informacje o aktywnych koncesjach.
-
-```sql
-CREATE VIEW ValidConcessions AS
-SELECT * FROM concession_fuel
-UNION ALL
-SELECT * FROM concession_other_fuel;
-```
-
 Oto pięć dodatkowych widoków wraz z ich omówieniem:
-
-### 2. Widok Koncesji z Aktywnymi obietnicami (ConcessionsWithActivePromises)
-
-```sql
-CREATE VIEW ConcessionsWithActivePromises AS
-SELECT c.*, p.*
-FROM concession_withdrawn c
-JOIN concession_promise p ON c.nip = p.nip
-WHERE p.dataod <= CURDATE() AND p.datado >= CURDATE();
-```
-
-**Omówienie:** Ten widok łączy informacje o koncesjach wycofanych z aktywnymi obietnicami dotyczącymi tych koncesji. Wyświetla tylko te koncesje, dla których istnieją aktywne obietnice (czyli obietnice, które są obecnie w okresie ważności).
 
 ### 3. Widok Koncesji Paliwowych z Terminem Ważności (FuelConcessionsWithExpiryDate)
 
@@ -54,14 +33,3 @@ FROM concession_fuel;
 ```
 
 **Omówienie:** Ten widok wyświetla tylko numer akcyzowy oraz inne istotne informacje dla koncesji paliwowych. Może być używany do szybkiego uzyskania dostępu do informacji akcyzowych.
-
-### 6. Widok Koncesji Wycofanych z Określonym Rodzajem Koncesji (WithdrawnConcessionsByType)
-
-```sql
-CREATE VIEW WithdrawnConcessionsByType AS
-SELECT *
-FROM concession_withdrawn
-WHERE rodzajkoncesji = 'Określony rodzaj koncesji';
-```
-
-**Omówienie:** Ten widok filtruje koncesje wycofane według określonego rodzaju koncesji. Jest przydatny do szybkiego odnalezienia konkretnych rodzajów koncesji wycofanych.
