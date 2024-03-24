@@ -1,35 +1,71 @@
 # Omówienie widoków
 
-## Poniżej znajdują się ponumerowane i omówione widoki sql, które zostały zaimplementowane w projekcie
+## koncesje_inne_do_przedawnienia
 
-Oto pięć dodatkowych widoków wraz z ich omówieniem:
-
-### 3. Widok Koncesji Paliwowych z Terminem Ważności (FuelConcessionsWithExpiryDate)
+### Widok wyświetla ilość dni pozostałych do przedawnienia koncesji wraz z pozostałymi danymi - sortowanie rosnące po ilości dni do przedawnienia
 
 ```sql
-CREATE VIEW FuelConcessionsWithExpiryDate AS
-SELECT *, TIMESTAMPDIFF(DAY, NOW(), datado) AS days_until_expiry
-FROM concession_fuel;
+CREATE VIEW koncesje_inne_do_przedawnienia AS
+SELECT timestampdiff(DAY,current_timestamp(), `dataDo`) AS `Dni do przedawnienia`, `id`, `dkn`, `nazwa`, `adres`, `kod`, `miejscowosc`, `wojewodztwo`, `nip`, `plik`, `uwagi` 
+FROM `concession_other_fuel` 
+ORDER BY timestampdiff(DAY,current_timestamp(), `dataDo`)
 ```
 
-**Omówienie:** Ten widok oblicza liczbę dni pozostałych do wygaśnięcia koncesji paliwowych. Jest przydatny do monitorowania terminów ważności koncesji.
+## koncesje_inne_wydane_na_wojewodztwo
 
-### 4. Widok Koncesji Wycofanych z Uwagami (WithdrawnConcessionsWithNotes)
+### Widok przedstawia ilość koncesji innych niż paliwowe per województwo o ile zostało ono sprecyzowane
 
 ```sql
-CREATE VIEW WithdrawnConcessionsWithNotes AS
-SELECT *, CONCAT_WS(' ', nazwa, uwagi) AS full_description
-FROM concession_withdrawn;
+SELECT `wojewodztwo`, count(*) AS `ilosc` FROM `concession_other_fuel`
+WHERE `wojewodztwo` <> '' 
+GROUP BY `wojewodztwo`
 ```
 
-**Omówienie:** Ten widok łączy nazwę koncesji z uwagami, tworząc pełen opis koncesji wycofanych. Jest przydatny do szybkiego dostępu do informacji o koncesjach wraz z ich dodatkowymi uwagami.
+## koncesje_paliwowe_wydane_na_wojewodztwo
 
-### 5. Widok Koncesji Paliwowych z Numerem Akcyzowym (FuelConcessionsWithExciseNumber)
+### Widok wyświetla ilość koncesji paliwowych wydanych na dane województwo o ile zostało ono sprecywowane w danych
 
 ```sql
-CREATE VIEW FuelConcessionsWithExciseNumber AS
-SELECT dkn, nazwa, nrakcyzowy
-FROM concession_fuel;
+SELECT `wojewodztwo`, count(*) AS `ilosc` FROM `concession_fuel`
+WHERE `wojewodztwo` <> '' 
+GROUP BY `wojewodztwo`
 ```
 
-**Omówienie:** Ten widok wyświetla tylko numer akcyzowy oraz inne istotne informacje dla koncesji paliwowych. Może być używany do szybkiego uzyskania dostępu do informacji akcyzowych.
+## koncesje_paliw_do_przedawnienia
+
+### Wyświetla ilość dni do przedawnienia koncesji paliwowej razem z pozostałymi danymi - sortowanie po ilości dni pozostałych do przedawnienia, rosnąco
+
+```sql
+CREATE VIEW koncesje_paliw_do_przedawnienia AS
+SELECT timestampdiff(DAY,current_timestamp(), `dataDo`) AS `Dni do przedawnienia`, `id`, `dkn`, `nazwa`, `adres`, `kod`, `miejscowosc`, `wojewodztwo`, `nip`, `plik`, `uwagi` 
+FROM `concession_fuel` 
+ORDER BY timestampdiff(DAY,current_timestamp(), `dataDo`)
+```
+
+## koncesje_wygasniete_w_tym_miesiacu
+
+### Widok przedstawia koncesje, które wygasają w tym miesiący bieżącego roku
+
+```sql
+CREATE VIEW koncesje_wygasniete_w_tym_miesiacu AS
+SELECT concession_expiry.*
+    FROM concession_expiry
+    WHERE YEAR(datawygasniecia) = YEAR(current_timestamp())
+    AND MONTH(datawygasniecia) = MONTH(current_timestamp());
+```
+
+## wszystkie_koncesje_wydane_na_wojewodztwo
+
+### Widok przedstawia zliczone razem koncesje paliwowe i pozostałe
+
+```sql
+CREATE VIEW widok_liczba_danych_w_wojewodztwach AS
+SELECT wojewodztwo, COUNT(*) AS liczba_koncesji
+FROM (
+    SELECT wojewodztwo FROM concession_fuel
+    UNION ALL
+    SELECT wojewodztwo FROM concession_other_fuel
+) AS wszystkie_dane
+GROUP BY wojewodztwo;
+
+```
