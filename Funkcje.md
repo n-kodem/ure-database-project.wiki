@@ -1,5 +1,16 @@
 # Omówienie funkcji
 
+## ileNumerowAkcyzowych
+
+### Poniższa funkcja zlicza ilość numerów akcyzowych w podanym parametrze
+
+#### Przykładowe działanie:
+
+- PL213769 -> 1
+- PL694206;PL213769 -> 2
+- Nie posiada -> 0
+- NULL -> 0
+
 ```sql
 DELIMITER //
 
